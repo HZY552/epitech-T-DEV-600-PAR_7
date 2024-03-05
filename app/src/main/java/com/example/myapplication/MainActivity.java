@@ -3,29 +3,41 @@ package com.example.myapplication;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
+
+import com.example.myapplication.Adapter.AdapterTableaux;
+import com.example.myapplication.models.Board;
 import com.example.myapplication.models.User;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
 import com.google.android.material.navigation.NavigationView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
     private String userId = null;
     private DrawerLayout drawerLayout;
-    private NavigationView navigationView;
+
+    private RecyclerView list_tableaux;
+    private AdapterTableaux adapterTableaux;
+    private List<Board> boardList;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         drawerLayout = findViewById(R.id.drawer_layout);
-        navigationView = findViewById(R.id.nav_view);
+        NavigationView navigationView = findViewById(R.id.nav_view);
 
         Button openDrawerButton = findViewById(R.id.btn_open);
 
@@ -53,34 +65,57 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
         });
+
+        btn_token_onclick();
     }
 
-    public void btn_token_onclick(View v){
+    public void btn_token_onclick(){
 
         new BackgroundTask(MainActivity.this) {
             @Override
             public void doInBackground() {
                 getData();
-                System.out.println(userId);
             }
 
             @Override
             public void onPostExecute() {
                 Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
+
+                list_tableaux = findViewById(R.id.list_tableaux);
+                list_tableaux.setLayoutManager(new LinearLayoutManager(MainActivity.this));
+                adapterTableaux = new AdapterTableaux(boardList); // 使用空列表初始化adapter
+                list_tableaux.setAdapter(adapterTableaux);
+
+                /*
+                if (adapterTableaux != null) {
+                    adapterTableaux.notifyDataSetChanged(); // 通知适配器数据变更
+                } */
             }
         }.execute();
     }
 
-    public void getData(){
-        //https://api.trello.com/1/members/me?key=REDACTED&token=REDACTED
+    public void getData() {
         String url = "https://api.trello.com/1/members/me?key=" + Constants.api_key + "&token=" + Constants.api_token;
         User user = ApiConnector.fetchFromApi(url, User.class);
 
+        // 在这里初始化boardList，确保它不为null
+        boardList = new ArrayList<>();
+
         if (user != null) {
-            System.out.println(user.getFullName());
-            System.out.println(user.getIdBoards());
-            System.out.println(user.getUsername());
             userId = user.getId();
+
+            for (String boardId : user.getIdBoards()) {
+
+                Board board = new Board();
+                board.setId(boardId);
+                String url_board = "https://api.trello.com/1/boards/" + boardId  + "?key=" + Constants.api_key + "&token=" + Constants.api_token;
+                Board res_board = ApiConnector.fetchFromApi(url_board, Board.class);
+                System.out.println(res_board);
+                if (res_board != null){
+                    board.setName(res_board.getName());
+                }
+                boardList.add(board);
+            }
         }
     }
 }
