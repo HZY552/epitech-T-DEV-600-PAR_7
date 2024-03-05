@@ -4,24 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.URL;
+import com.example.myapplication.models.User;
+import com.example.myapplication.tools.ApiConnector;
+import com.example.myapplication.tools.BackgroundTask;
 
 public class MainActivity extends AppCompatActivity {
-
-    private String UserId = null;
-
+    private String userId = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,45 +22,25 @@ public class MainActivity extends AppCompatActivity {
         EditText dt_token = findViewById(R.id.et_token);
         String token = String.valueOf(dt_token.getText());
 
-        fetchTrelloId();
+        new BackgroundTask(MainActivity.this) {
+            @Override
+            public void doInBackground() {
+                getData();
+                System.out.println(userId);
+            }
 
-        Toast.makeText(MainActivity.this, UserId, Toast.LENGTH_SHORT).show();
+            @Override
+            public void onPostExecute() {
+                Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
+            }
+        }.execute();
     }
 
-    public void fetchTrelloId() {
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    String urlString = "https://api.trello.com/1/members/me?key=REDACTED&token=REDACTED";
-                    URL url = new URL(urlString);
-                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                    conn.setRequestMethod("GET");
-
-                    // Read the response
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                    StringBuilder response = new StringBuilder();
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        response.append(line);
-                    }
-                    reader.close();
-
-                    JSONObject jsonResponse = new JSONObject(response.toString());
-
-                    String id = jsonResponse.getString("id");
-
-                    // Use the id as needed
-                    //Toast.makeText(MainActivity.this,"User ID : " + id, Toast.LENGTH_SHORT).show();
-                    System.out.println("User ID : " + id);
-                    UserId = id;
-
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-
-        thread.start();
+    public void getData(){
+        String url = "https://api.trello.com/1/members/me?key=REDACTED&token=REDACTED";
+        User user = ApiConnector.fetchFromApi(url, User.class);
+        if (user != null) {
+            userId = user.getId();
+        }
     }
 }
