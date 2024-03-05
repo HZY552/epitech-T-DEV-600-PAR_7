@@ -9,6 +9,7 @@ import android.widget.Toast;
 import com.example.myapplication.models.User;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
+import com.example.myapplication.tools.Constants;
 
 public class MainActivity extends AppCompatActivity {
     private String userId = null;
@@ -37,9 +38,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void getData(){
-        String url = "https://api.trello.com/1/members/me?key=REDACTED&token=REDACTED";
+        //https://api.trello.com/1/members/me?key=REDACTED&token=REDACTED
+        String url = "https://api.trello.com/1/members/me?key=" + Constants.api_key + "&token=" + Constants.api_token;
         User user = ApiConnector.fetchFromApi(url, User.class);
+
         if (user != null) {
+            System.out.println(user.getFullName());
+            System.out.println(user.getIdBoards());
+            System.out.println(user.getUsername());
             userId = user.getId();
         }
     }
