@@ -1,27 +1,61 @@
 package com.example.myapplication;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
-import android.widget.EditText;
+import android.widget.Button;
 import android.widget.Toast;
 import com.example.myapplication.models.User;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
     private String userId = null;
+    private DrawerLayout drawerLayout;
+    private NavigationView navigationView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        drawerLayout = findViewById(R.id.drawer_layout);
+        navigationView = findViewById(R.id.nav_view);
+
+        Button openDrawerButton = findViewById(R.id.btn_open);
+
+
+        openDrawerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                drawerLayout.openDrawer(GravityCompat.START);
+            }
+        });
+
+
+        navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(MenuItem menuItem) {
+                int id = menuItem.getItemId();
+                if (id == R.id.nav_home) {
+                    // Handle the home action
+                } else if (id == R.id.nav_tableaux) {
+                    // Handle the gallery action
+                } else if (id == R.id.nav_profile) {
+                    // Handle the settings action
+                }
+                drawerLayout.closeDrawers(); // Close the navigation drawer when item is selected
+                return true;
+            }
+        });
     }
 
     public void btn_token_onclick(View v){
-        EditText dt_token = findViewById(R.id.et_token);
-        String token = String.valueOf(dt_token.getText());
 
         new BackgroundTask(MainActivity.this) {
             @Override

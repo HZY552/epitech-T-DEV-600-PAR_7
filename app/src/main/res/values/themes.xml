@@ -2,11 +2,15 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/red</item> -->
+        <!-- <item name="colorButtonNormal">@color/red</item> -->
         <item name="colorPrimary">@color/black</item>
     </style>
 
     <style name="ButtonStyle" parent="Widget.Material3.Button">
         <item name="backgroundTint">@color/light_blue</item>
+
+
     </style>
 
     <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />

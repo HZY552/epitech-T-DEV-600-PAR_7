@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">My Application</string>
+    <string name="app_home">Home</string>
+    <string name="app_vostableaux">Vos tableaux</string>
+    <string name="app_profileetvisibilite">Profil et visibilité</string>
+    <string name="app_setting">Paramètres</string>
 </resources>
