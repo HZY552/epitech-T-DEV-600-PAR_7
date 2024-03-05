@@ -40,21 +40,16 @@
 
         </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-            <Button
-                android:id="@+id/button3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Button"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/list_tableaux"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
     </LinearLayout>
 
@@ -67,10 +62,8 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@color/white"
-        android:visibility="visible"
         app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:menu="@menu/menu_drawer"
-        tools:visibility="visible">
+        app:menu="@menu/menu_drawer">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -78,7 +71,7 @@
 
             <View
                 android:id="@+id/view"
-                android:layout_width="280dp"
+                android:layout_width="290dp"
                 android:layout_height="1dp"
                 android:background="@color/gray"
                 app:layout_constraintBottom_toBottomOf="parent"
