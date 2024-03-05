@@ -2,7 +2,7 @@ package com.example.myapplication.models;
 
 import java.lang.reflect.Array;
 
-public class User {
+public class  User {
     private String id;
     private String fullName;
     private String email;

@@ -23,17 +23,19 @@
 
     <Button
         android:id="@+id/btn_token"
+        style="@style/ButtonStyle"
         android:layout_width="113dp"
         android:layout_height="52dp"
         android:onClick="btn_token_onclick"
         android:text="Token"
-        style="@style/ButtonStyle"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499" />
+        app:layout_constraintVertical_bias="0.499"
+        tools:visibility="gone" />
 
     <EditText
         android:id="@+id/et_token"
@@ -42,12 +44,14 @@
         android:ems="10"
         android:hint="Your Token"
         android:inputType="text"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.381" />
+        app:layout_constraintVertical_bias="0.381"
+        tools:visibility="gone" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -108,10 +112,8 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@color/white"
-        android:visibility="visible"
         app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:menu="@menu/menu_drawer"
-        tools:visibility="visible">
+        app:menu="@menu/menu_drawer">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
