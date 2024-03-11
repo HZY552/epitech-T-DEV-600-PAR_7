@@ -41,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
 
         Button openDrawerButton = findViewById(R.id.btn_open);
 
-
         openDrawerButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

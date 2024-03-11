@@ -6,7 +6,6 @@ public class Board {
     private String name;
     private String idOrganization;
 
-
     public String getId() {
         return id;
     }

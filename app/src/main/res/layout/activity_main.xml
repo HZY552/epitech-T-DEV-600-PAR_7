@@ -9,18 +9,19 @@
     tools:openDrawer="start">
 
 
-
     <ImageView
         android:id="@+id/imageView"
-        android:scaleType = "centerCrop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:scaleType="centerCrop"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/page1trello"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:layout_editor_absoluteX="0dp" />
+        tools:layout_editor_absoluteX="0dp"
+        tools:visibility="visible" />
 
     <Button
         android:id="@+id/btn_token"
@@ -29,14 +30,14 @@
         android:layout_height="52dp"
         android:onClick="btn_token_onclick"
         android:text="Token"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.499"
-        tools:visibility="gone" />
+        tools:visibility="visible" />
 
     <EditText
         android:id="@+id/et_token"
@@ -45,24 +46,28 @@
         android:ems="10"
         android:hint="Your Token"
         android:inputType="text"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.381"
-        tools:visibility="gone" />
+        tools:visibility="visible" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:visibility="visible"
+        tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:visibility="visible"
+            tools:visibility="visible">
 
             <!-- Your main content here -->
 
@@ -73,10 +78,12 @@
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:stateListAnimator="@android:anim/accelerate_decelerate_interpolator"
+                android:visibility="visible"
                 app:icon="@android:drawable/ic_menu_sort_by_size"
                 app:iconGravity="start|end"
                 app:iconSize="33dp"
-                app:iconTint="@color/design_default_color_primary" />
+                app:iconTint="@color/design_default_color_primary"
+                tools:visibility="visible" />
 
             <TextView
                 android:layout_width="342dp"
@@ -89,7 +96,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:visibility="visible"
+            tools:visibility="visible">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/list_tableaux"
@@ -108,10 +117,10 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@color/white"
-        android:visibility="gone"
+        android:visibility="visible"
         app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
         app:menu="@menu/menu_drawer"
-        tools:visibility="gone">
+        tools:visibility="visible">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
