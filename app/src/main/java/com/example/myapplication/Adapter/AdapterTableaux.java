@@ -19,6 +19,7 @@ import java.util.List;
 public class AdapterTableaux extends RecyclerView.Adapter<AdapterTableaux.ViewHolder> {
     private List<Board> dataList;
 
+
     public AdapterTableaux(List<Board> dataList) {
         this.dataList = dataList;
     }
