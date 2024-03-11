@@ -31,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private AdapterTableaux adapterTableaux;
     private List<Board> boardList;
 
-    private Button add_board_button = findViewById(R.id.Add_Board);
+    //private final Button add_board_button = findViewById(R.id.Add_Board);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
