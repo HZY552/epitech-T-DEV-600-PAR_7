@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void getData() {
         String url = "https://api.trello.com/1/members/me?key=" + Constants.api_key + "&token=" + Constants.api_token;
-        User user = ApiConnector.fetchFromApi(url, User.class);
+        User user = ApiConnector.MethodGet(url, User.class);
 
         // 在这里初始化boardList，确保它不为null
         boardList = new ArrayList<>();
@@ -109,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
                 Board board = new Board();
                 board.setId(boardId);
                 String url_board = "https://api.trello.com/1/boards/" + boardId  + "?key=" + Constants.api_key + "&token=" + Constants.api_token;
-                Board res_board = ApiConnector.fetchFromApi(url_board, Board.class);
+                Board res_board = ApiConnector.MethodGet(url_board, Board.class);
                 System.out.println(res_board);
                 if (res_board != null){
                     board.setName(res_board.getName());

@@ -7,6 +7,10 @@ import java.io.IOException;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import okhttp3.RequestBody;
+import okhttp3.MediaType;
+
+
 
 
 public class ApiConnector {
@@ -14,9 +18,13 @@ public class ApiConnector {
     private static final OkHttpClient client = new OkHttpClient();
     private static final Gson gson = new Gson();
 
-    public static <T> T fetchFromApi(String url, Class<T> classOfT) {
+    private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+
+
+    public static <T> T MethodGet(String url, Class<T> classOfT) {
         try {
             Request request = new Request.Builder()
+                    .get()
                     .url(url)
                     .build();
 
@@ -31,6 +39,57 @@ public class ApiConnector {
             e.printStackTrace();
             return null;
         }
+    }
+
+    public static <T> T MethodPost(String url, Object payload, Class<T> classOfT) {
+
+        String jsonPayload = gson.toJson(payload); // Convert the payload object to JSON string This allows you to pass any object that will be converted into a JSON string as the body of the POST request
+
+        try {
+            RequestBody body = RequestBody.create(jsonPayload, JSON);
+            Request request = new Request.Builder()
+                    .post(body)
+                    .url(url)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) {
+                    throw new IOException("Unexpected code " + response.code() + ": " + response.message());
+                }
+
+                String responseBody = response.body().string();
+                return gson.fromJson(responseBody, classOfT);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static <T> T update(String url, Class<T> classOfT) {
+
+        RequestBody requestBody = RequestBody.create("", null);
+
+        Request request = new Request.Builder()
+                .put(requestBody)
+                .url(url)
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("Unexpected code " + response);
+            }
+
+            if (response.body() == null) {
+                throw new NullPointerException("Response body is null");
+            }
+
+            String responseBody = response.body().string();
+            return gson.fromJson(responseBody, classOfT);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
 

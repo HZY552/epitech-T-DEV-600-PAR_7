@@ -47,6 +47,6 @@ public class Tableaux extends AppCompatActivity {
 
     protected void getData(){
         String url_board = "https://api.trello.com/1/boards/" + boardId  + "?key=" + Constants.api_key + "&token=" + Constants.api_token;
-        res_board = ApiConnector.fetchFromApi(url_board, Board.class);
+        res_board = ApiConnector.MethodGet(url_board, Board.class);
     }
 }
