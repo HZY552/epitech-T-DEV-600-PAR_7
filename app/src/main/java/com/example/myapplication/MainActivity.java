@@ -6,10 +6,14 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.myapplication.Adapter.AdapterTableaux;
@@ -30,9 +34,6 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView list_tableaux;
     private AdapterTableaux adapterTableaux;
     private List<Board> boardList;
-
-    private Button add_board_button = findViewById(R.id.Add_Board);
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +43,36 @@ public class MainActivity extends AppCompatActivity {
         NavigationView navigationView = findViewById(R.id.nav_view);
 
         Button openDrawerButton = findViewById(R.id.btn_open);
+        Button add_board_button = findViewById(R.id.Add_Board);
+
+
+        add_board_button.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
+                builder.setTitle("New Board Name"); // Set the title of the dialog
+
+                final EditText input = new EditText(v.getContext());
+                input.setInputType(InputType.TYPE_CLASS_TEXT);
+                builder.setView(input);
+
+                builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String boardName = input.getText().toString();
+                        //create a new cardboard here
+                    }
+                });
+                builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+                builder.show();
+            }
+        });
 
 
         openDrawerButton.setOnClickListener(new View.OnClickListener() {
@@ -70,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
 
         btn_token_onclick();
     }
+
 
     public void btn_token_onclick(){
 
