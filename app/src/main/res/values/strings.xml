@@ -4,4 +4,6 @@
     <string name="app_vostableaux">Vos tableaux</string>
     <string name="app_profileetvisibilite">Profil et visibilité</string>
     <string name="app_setting">Paramètres</string>
+    <string name="app_key">REDACTED</string>
+    <string name="app_token">REDACTED</string>
 </resources>

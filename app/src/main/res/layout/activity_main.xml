@@ -9,30 +9,33 @@
     tools:openDrawer="start">
 
 
-
     <ImageView
         android:id="@+id/imageView"
-        android:scaleType = "centerCrop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:scaleType="centerCrop"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/page1trello"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:layout_editor_absoluteX="0dp" />
+        tools:layout_editor_absoluteX="0dp"
+        tools:visibility="visible" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:visibility="visible"
+        tools:visibility="visible">
 
 
         <!-- Your main content here -->
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/Add_Board"
+            android:id="@+id/add_board"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:clickable="true"
@@ -89,7 +92,7 @@
         android:background="@color/white"
         app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
         app:menu="@menu/menu_drawer"
-        tools:visibility="gone">
+        tools:visibility="visible">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
