@@ -43,7 +43,7 @@
             android:layout_height="38dp" />
 
         <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/pager"
+            android:id="@+id/pages"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
@@ -51,7 +51,7 @@
     </LinearLayout>
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/btn_delete_board"
         android:layout_width="209dp"
         android:layout_height="94dp"
         android:text="Button"

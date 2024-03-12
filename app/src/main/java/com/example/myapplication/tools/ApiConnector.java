@@ -92,5 +92,31 @@ public class ApiConnector {
         return null;
     }
 
+    public static <T> T MethodDelete(String url, Class<T> classOfT) {
+        try {
+            Request request = new Request.Builder()
+                    .delete()
+                    .url(url)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) {
+                    throw new IOException("Unexpected code " + response);
+                }
+
+                if (response.body() == null) {
+                    throw new NullPointerException("Response body is null");
+                }
+
+                String responseBody = response.body().string();
+                return gson.fromJson(responseBody, classOfT);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+
 
 }
