@@ -35,7 +35,7 @@
         <!-- Your main content here -->
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/Add_Board"
+            android:id="@+id/add_board"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:clickable="true"

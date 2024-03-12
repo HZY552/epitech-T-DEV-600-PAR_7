@@ -1,15 +1,18 @@
 package com.example.myapplication;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.myapplication.Adapter.AdapterTableaux;
@@ -18,7 +21,10 @@ import com.example.myapplication.models.User;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
+import com.google.gson.JsonArray;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
 
     private RecyclerView list_tableaux;
     private AdapterTableaux adapterTableaux;
-    private List<Board> boardList;
+    private List<Board> boardList = new CopyOnWriteArrayList<>();
 
     //private final Button add_board_button = findViewById(R.id.Add_Board);
 
@@ -68,8 +74,17 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btn_token_onclick();
-    }
 
+        FloatingActionButton btn_add_board = findViewById(R.id.add_board);
+
+        btn_add_board.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                create_board_inputDialog();
+                Toast.makeText(MainActivity.this,"ok",Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
     public void btn_token_onclick(){
 
         new BackgroundTask(MainActivity.this) {
@@ -99,7 +114,6 @@ public class MainActivity extends AppCompatActivity {
         String url = "https://api.trello.com/1/members/me?key=" + Constants.api_key + "&token=" + Constants.api_token;
         User user = ApiConnector.MethodGet(url, User.class);
 
-        // 在这里初始化boardList，确保它不为null
         boardList = new ArrayList<>();
 
         if (user != null) {
@@ -119,4 +133,53 @@ public class MainActivity extends AppCompatActivity {
             }
         }
     }
+
+    protected void create_board(final String name){
+        new BackgroundTask(MainActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/boards/?name=" + name + "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+                JsonArray payload = new JsonArray();
+                String payload_str = "{name: " + name + "}";
+                payload.add(payload_str);
+                Board new_board = ApiConnector.MethodPost(url,payload,Board.class);
+
+                assert new_board != null;
+                if (new_board.getId() != null) {
+                    boardList.add(new_board);
+                }
+            }
+
+            @Override
+            public void onPostExecute() {
+                runOnUiThread(() -> {
+                    adapterTableaux.notifyDataSetChanged();
+                    Toast.makeText(MainActivity.this, "Board created", Toast.LENGTH_SHORT).show();
+                });
+            }
+        }.execute();
+    }
+
+    protected void create_board_inputDialog(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Create New Board");
+
+        final EditText inputField = new EditText(this);
+        builder.setView(inputField);
+
+        builder.setPositiveButton("Create", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String inputText = inputField.getText().toString();
+                create_board(inputText);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
 }
