@@ -83,7 +83,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 create_board_inputDialog();
-                Toast.makeText(MainActivity.this,"ok",Toast.LENGTH_SHORT).show();
+                //Toast.makeText(MainActivity.this,"ok",Toast.LENGTH_SHORT).show();
             }
         });
     }
