@@ -183,4 +183,46 @@ public class ApiConnector {
         }
     }
 
+    public static JsonObject MethodPutJsonObject(String url, JsonObject jsonPayload) {
+        try {
+            MediaType JSON = MediaType.parse("application/json; charset=utf-8");
+            RequestBody body = RequestBody.create(jsonPayload.toString(), JSON);
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(body)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) throw new IOException("Unexpected code " + response);
+
+                String responseBody = response.body().string();
+                return gson.fromJson(responseBody, JsonObject.class);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static JsonArray MethodPutJsonArray(String url, JsonArray jsonPayload) {
+        try {
+            MediaType JSON = MediaType.parse("application/json; charset=utf-8");
+            RequestBody body = RequestBody.create(jsonPayload.toString(), JSON);
+            Request request = new Request.Builder()
+                    .url(url)
+                    .put(body)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) throw new IOException("Unexpected code " + response);
+
+                String responseBody = response.body().string();
+                return gson.fromJson(responseBody, JsonArray.class);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
 }

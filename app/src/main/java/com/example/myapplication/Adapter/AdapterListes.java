@@ -1,10 +1,14 @@
 package com.example.myapplication.Adapter;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,15 +19,20 @@ import com.example.myapplication.R;
 import com.example.myapplication.Tableaux;
 import com.example.myapplication.models.BList;
 import com.example.myapplication.models.Board;
+import com.example.myapplication.tools.ApiConnector;
+import com.example.myapplication.tools.BackgroundTask;
+import com.google.gson.JsonObject;
 
 import java.util.List;
 
 public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder> {
 
     private List<com.example.myapplication.models.List> BdataList;
+    private Context context;
 
-    public AdapterListes(List<com.example.myapplication.models.List> dataList) {
+    public AdapterListes(List<com.example.myapplication.models.List> dataList,Context context) {
         this.BdataList = dataList;
+        this.context = context;
     }
 
     @NonNull
@@ -37,12 +46,24 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     public void onBindViewHolder(@NonNull AdapterListes.ViewHolder holder, int position) {
         com.example.myapplication.models.List list = BdataList.get(position);
 
-        holder.list_name.setText(list.getName());
+        if (list.getClosed()) {
+            holder.list_name.setText(list.getName() + " (Closed)");
+        } else {
+            holder.list_name.setText(list.getName());
+        }
 
         holder.list_name.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 System.out.println("ok");
+            }
+        });
+
+        holder.btn_delete_list.setOnClickListener(new View.OnClickListener(){
+
+            @Override
+            public void onClick(View v) {
+                notification_delete(list.getName(), list.getId(), v);
             }
         });
     }
@@ -52,14 +73,77 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         return BdataList.size();
     }
 
-
-
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView list_name;
+        Button list_name;
+        Button btn_delete_list;
 
         public ViewHolder(View itemView) {
             super(itemView);
             list_name = itemView.findViewById(R.id.list_name);
+            btn_delete_list = itemView.findViewById(R.id.btn_d_list);
         }
     }
+
+    protected void notification_delete(String name,String listId,View view){
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext());
+        builder.setTitle("Delete List" + name);
+
+        builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                delete_list(listId);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        android.app.AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    protected void delete_list(String id){
+        if (context instanceof Activity) {
+            new BackgroundTask((Activity) context){
+
+                @Override
+                public void doInBackground() {
+                    String url = "https://api.trello.com/1/lists/" + id + "/closed";
+
+                    url += "?key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token) + "&value=true";
+
+                    JsonObject jsonPayload = new JsonObject();
+
+                    JsonObject obj = ApiConnector.MethodPutJsonObject(url,jsonPayload);
+
+                    System.out.println(obj);
+
+                    updateListClosedStatus(id,true);
+                }
+
+                @Override
+                public void onPostExecute() {
+
+                }
+            }.execute();
+        }
+
+    }
+
+    public void updateListClosedStatus(String id, boolean newClosedStatus) {
+        for (int i = 0; i < BdataList.size(); i++) {
+            com.example.myapplication.models.List listItem = BdataList.get(i);
+            if (listItem.getId().equals(id)) {
+                listItem.setClosed(newClosedStatus);
+                ((Activity) context).runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        notifyDataSetChanged();
+                    }
+                });
+                break;
+            }
+        }
+    }
+
+
 }

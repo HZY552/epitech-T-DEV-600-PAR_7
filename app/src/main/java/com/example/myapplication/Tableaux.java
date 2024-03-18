@@ -21,13 +21,10 @@ import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Tableaux extends AppCompatActivity {
 
@@ -83,7 +80,7 @@ public class Tableaux extends AppCompatActivity {
 
                 list_lists = findViewById(R.id.list_lists);
                 list_lists.setLayoutManager(new LinearLayoutManager(Tableaux.this,LinearLayoutManager.HORIZONTAL, false));
-                adapterListes = new AdapterListes(lists_on_board);
+                adapterListes = new AdapterListes(lists_on_board,Tableaux.this);
                 list_lists.setAdapter(adapterListes);
             }
         }.execute();
