@@ -5,9 +5,9 @@
     android:orientation="vertical">
 
 
-    <TextView
+    <Button
         android:id="@+id/list_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView" />
+        android:text="Button" />
 </LinearLayout>

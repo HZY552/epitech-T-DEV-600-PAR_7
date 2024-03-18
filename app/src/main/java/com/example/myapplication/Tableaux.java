@@ -229,6 +229,7 @@ public class Tableaux extends AppCompatActivity {
                 JsonObject response = ApiConnector.MethodPostJsonObject(url, jsonPayload);
 
                 com.example.myapplication.models.List new_list = new com.example.myapplication.models.List();
+                assert response != null;
                 new_list.setId(String.valueOf(response.get("id")));
                 new_list.setName(String.valueOf(response.get("name")));
 
