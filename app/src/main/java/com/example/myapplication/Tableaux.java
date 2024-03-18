@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +21,7 @@ import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import java.util.ArrayList;
@@ -32,7 +34,7 @@ public class Tableaux extends AppCompatActivity {
     protected TextView tableaux_name;
     protected String boardId;
     protected Board res_board;
-    protected Button btn_delete_board;
+    protected Button btn_delete_board, add_list;
     protected ArrayList<com.example.myapplication.models.List> lists_on_board = new ArrayList<>();
     private AdapterListes adapterListes;
     private RecyclerView list_lists;
@@ -51,6 +53,15 @@ public class Tableaux extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 confirm_delete();
+            }
+        });
+
+        add_list = findViewById(R.id.add_list);
+        add_list.setOnClickListener(new View.OnClickListener(){
+
+            @Override
+            public void onClick(View v) {
+                create_list_inputDialog();
             }
         });
 
@@ -180,4 +191,57 @@ public class Tableaux extends AppCompatActivity {
         }
     }
 
+    protected void create_list_inputDialog(){
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
+        builder.setTitle("Create New List");
+
+        final EditText inputField = new EditText(this);
+        builder.setView(inputField);
+
+        builder.setPositiveButton("Create", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String inputText = inputField.getText().toString();
+                create_list(inputText);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        android.app.AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    protected void create_list(final String name){
+        new BackgroundTask(Tableaux.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/lists?name=" + name + "&idBoard=" + boardId;
+
+                JsonObject jsonPayload = new JsonObject();
+
+                jsonPayload.addProperty("name", name);
+                jsonPayload.addProperty("idBoard", boardId);
+
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                JsonObject response = ApiConnector.MethodPostJsonObject(url, jsonPayload);
+
+                com.example.myapplication.models.List new_list = new com.example.myapplication.models.List();
+                new_list.setId(String.valueOf(response.get("id")));
+                new_list.setName(String.valueOf(response.get("name")));
+
+                lists_on_board.add(new_list);
+            }
+
+            @Override
+            public void onPostExecute() {
+                runOnUiThread(() -> {
+                    adapterListes.notifyDataSetChanged();
+                    Toast.makeText(Tableaux.this, "List created", Toast.LENGTH_SHORT).show();
+                });
+            }
+        }.execute();
+    }
 }

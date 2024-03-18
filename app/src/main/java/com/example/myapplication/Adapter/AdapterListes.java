@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,6 +38,13 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         com.example.myapplication.models.List list = BdataList.get(position);
 
         holder.list_name.setText(list.getName());
+
+        holder.list_name.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                System.out.println("ok");
+            }
+        });
     }
 
     @Override
