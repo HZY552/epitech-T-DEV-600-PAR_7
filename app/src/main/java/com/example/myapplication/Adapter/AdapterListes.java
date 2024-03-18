@@ -19,35 +19,39 @@ import java.util.List;
 
 public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder> {
 
-    private List<BList> BdataList;
+    private List<com.example.myapplication.models.List> BdataList;
 
-    public AdapterListes(List<BList> dataList) {
+    public AdapterListes(List<com.example.myapplication.models.List> dataList) {
         this.BdataList = dataList;
     }
 
     @NonNull
     @Override
     public AdapterListes.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return null;
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_lists,parent,false);
+        return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull AdapterListes.ViewHolder holder, int position) {
+        com.example.myapplication.models.List list = BdataList.get(position);
 
+        holder.list_name.setText(list.getName());
     }
 
     @Override
     public int getItemCount() {
-        return 0;
+        return BdataList.size();
     }
 
 
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        Button btn_tableaux;
+        TextView list_name;
 
         public ViewHolder(View itemView) {
             super(itemView);
-            btn_tableaux = itemView.findViewById(R.id.btn_tableaux);
+            list_name = itemView.findViewById(R.id.list_name);
         }
     }
 }

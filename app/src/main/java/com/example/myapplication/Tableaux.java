@@ -2,6 +2,8 @@ package com.example.myapplication;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -11,11 +13,19 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.myapplication.Adapter.AdapterListes;
 import com.example.myapplication.models.Board;
 import com.example.myapplication.models.DeleteRes;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.example.myapplication.tools.Constants;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Tableaux extends AppCompatActivity {
 
@@ -23,6 +33,9 @@ public class Tableaux extends AppCompatActivity {
     protected String boardId;
     protected Board res_board;
     protected Button btn_delete_board;
+    protected ArrayList<com.example.myapplication.models.List> lists_on_board = new ArrayList<>();
+    private AdapterListes adapterListes;
+    private RecyclerView list_lists;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,11 +63,17 @@ public class Tableaux extends AppCompatActivity {
             @Override
             public void doInBackground() {
                 getData();
+                get_lists_on_a_board();
             }
 
             @Override
             public void onPostExecute() {
                 tableaux_name.setText(res_board.getName());
+
+                list_lists = findViewById(R.id.list_lists);
+                list_lists.setLayoutManager(new LinearLayoutManager(Tableaux.this));
+                adapterListes = new AdapterListes(lists_on_board);
+                list_lists.setAdapter(adapterListes);
             }
         }.execute();
     }
@@ -62,6 +81,18 @@ public class Tableaux extends AppCompatActivity {
     protected void getData(){
         String url_board = "https://api.trello.com/1/boards/" + boardId  + "?key=" + Constants.api_key + "&token=" + Constants.api_token;
         res_board = ApiConnector.MethodGet(url_board, Board.class);
+    }
+
+    protected void get_lists_on_a_board(){
+        String url = "https://api.trello.com/1/boards/" + boardId + "/lists?key=" + Constants.api_key + "&token=" + Constants.api_token;
+        lists_on_board = new ArrayList<>();
+        List list_lists = ApiConnector.MethodGet(url, List.class);
+        for (int i = 0;i<list_lists.size();i++){
+            Gson g = new Gson();
+            com.example.myapplication.models.List bl = g.fromJson(convertToJson(list_lists.get(i).toString()), com.example.myapplication.models.List.class);
+            lists_on_board.add(bl);
+        }
+        System.out.println(lists_on_board.size());
     }
 
     protected void delete_board(){
@@ -105,4 +136,48 @@ public class Tableaux extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+
+    public static String convertToJson(String input) {
+        String trimmedInput = input.trim().substring(1, input.length() - 1);
+
+        String[] keyValuePairs = trimmedInput.split(", ");
+
+        StringBuilder jsonBuilder = new StringBuilder();
+        jsonBuilder.append("{");
+
+        for (int i = 0; i < keyValuePairs.length; i++) {
+            String[] keyValuePair = keyValuePairs[i].split("=");
+
+            jsonBuilder.append("\"").append(keyValuePair[0]).append("\":");
+
+            if (keyValuePair.length > 1) {
+                String value = keyValuePair[1];
+                if (value.equals("null") || value.equals("true") || value.equals("false") || isNumeric(value)) {
+                    jsonBuilder.append(value);
+                } else {
+                    jsonBuilder.append("\"").append(value).append("\"");
+                }
+            } else {
+                jsonBuilder.append("null");
+            }
+
+            if (i < keyValuePairs.length - 1) {
+                jsonBuilder.append(", ");
+            }
+        }
+
+        jsonBuilder.append("}");
+
+        return jsonBuilder.toString();
+    }
+
+    private static boolean isNumeric(String str) {
+        try {
+            Double.parseDouble(str);
+            return true;
+        } catch(NumberFormatException e){
+            return false;
+        }
+    }
+
 }
