@@ -71,7 +71,7 @@ public class Tableaux extends AppCompatActivity {
                 tableaux_name.setText(res_board.getName());
 
                 list_lists = findViewById(R.id.list_lists);
-                list_lists.setLayoutManager(new LinearLayoutManager(Tableaux.this));
+                list_lists.setLayoutManager(new LinearLayoutManager(Tableaux.this,LinearLayoutManager.HORIZONTAL, false));
                 adapterListes = new AdapterListes(lists_on_board);
                 list_lists.setAdapter(adapterListes);
             }
@@ -125,6 +125,8 @@ public class Tableaux extends AppCompatActivity {
                 delete_board();
             }
         });
+
+        builder.setNegativeButton("Cancel", null);
 
         AlertDialog dialog = builder.create();
         dialog.show();
