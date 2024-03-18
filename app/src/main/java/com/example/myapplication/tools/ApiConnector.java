@@ -1,6 +1,10 @@
 package com.example.myapplication.tools;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import java.io.IOException;
 
@@ -117,6 +121,45 @@ public class ApiConnector {
         return null;
     }
 
+    public static JsonObject MethodGetJsonObject(String url) {
+        try {
+            Request request = new Request.Builder()
+                    .get()
+                    .url(url)
+                    .build();
 
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) throw new IOException("Unexpected code " + response);
+
+                String responseBody = response.body().string();
+                JsonElement element = new JsonParser().parse(responseBody);
+                return element.getAsJsonObject();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static JsonArray MethodGetJsonArray(String url) {
+        try {
+            Request request = new Request.Builder()
+                    .get()
+                    .url(url)
+                    .build();
+
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) throw new IOException("Unexpected code " + response);
+
+                String responseBody = response.body().string();
+
+                JsonElement element = new JsonParser().parse(responseBody);
+                return element.getAsJsonArray();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
 }
