@@ -71,9 +71,9 @@ public class MainActivity extends AppCompatActivity {
                 int id = menuItem.getItemId();
                 if (id == R.id.nav_home) {
                     // Handle the home action
-                } else if (id == R.id.nav_tableaux) {
+                } else if (id == R.id.nav_board) {
                     // Handle the gallery action
-                } else if (id == R.id.nav_profile) {
+                } else if (id == R.id.nav_workspaces) {
                     // Handle the settings action
                 }
                 drawerLayout.closeDrawers(); // Close the navigation drawer when item is selected
