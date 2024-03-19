@@ -75,13 +75,14 @@ public class Tableaux extends AppCompatActivity {
             }
 
             @Override
-            public void onPostExecute() {
+            public String onPostExecute() {
                 tableaux_name.setText(res_board.getName());
 
                 list_lists = findViewById(R.id.list_lists);
                 list_lists.setLayoutManager(new LinearLayoutManager(Tableaux.this,LinearLayoutManager.HORIZONTAL, false));
                 adapterListes = new AdapterListes(lists_on_board,Tableaux.this);
                 list_lists.setAdapter(adapterListes);
+                return null;
             }
         }.execute();
     }
@@ -117,8 +118,9 @@ public class Tableaux extends AppCompatActivity {
             }
 
             @Override
-            public void onPostExecute() {
+            public String onPostExecute() {
 
+                return null;
             }
         }.execute();
     }
@@ -236,11 +238,12 @@ public class Tableaux extends AppCompatActivity {
             }
 
             @Override
-            public void onPostExecute() {
+            public String onPostExecute() {
                 runOnUiThread(() -> {
                     adapterListes.notifyDataSetChanged();
                     Toast.makeText(Tableaux.this, "List created", Toast.LENGTH_SHORT).show();
                 });
+                return null;
             }
         }.execute();
     }

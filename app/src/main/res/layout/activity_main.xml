@@ -67,15 +67,25 @@
 
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/list_tableaux"
-            android:layout_width="411dp"
-            android:layout_height="351dp"
+            android:id="@+id/list_organisation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.4"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.639">
+            app:layout_constraintVertical_bias="0.120000005" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list_tableaux"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/list_organisation"
+            app:layout_constraintVertical_bias="0.0">
 
         </androidx.recyclerview.widget.RecyclerView>
 
@@ -90,9 +100,10 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="@color/white"
+        android:visibility="gone"
         app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
         app:menu="@menu/menu_drawer"
-        tools:visibility="visible">
+        tools:visibility="gone">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

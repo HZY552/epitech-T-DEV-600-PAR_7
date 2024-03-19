@@ -11,7 +11,7 @@
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/list_name"
+            android:id="@+id/btn_organisation"
             android:layout_width="292dp"
             android:layout_height="wrap_content"
             android:text="Button" />

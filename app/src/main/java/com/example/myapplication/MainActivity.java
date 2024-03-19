@@ -9,13 +9,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.myapplication.Adapter.AdapterOrganisation;
 import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Board;
 import com.example.myapplication.models.User;
@@ -25,6 +25,8 @@ import com.example.myapplication.tools.Constants;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.JsonArray;
+
+import java.util.Arrays;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import java.util.ArrayList;
@@ -34,10 +36,12 @@ public class MainActivity extends AppCompatActivity {
     private String userId = null;
     private DrawerLayout drawerLayout;
 
-    private RecyclerView list_tableaux;
+    private RecyclerView list_tableaux,list_organisation;
     private AdapterTableaux adapterTableaux;
+    private AdapterOrganisation adapterOrganisation;
 
     private List<Board> boardList = new CopyOnWriteArrayList<>();
+    private ArrayList<String> data_organisation;
 
     //private final Button add_board_button = findViewById(R.id.Add_Board);
 
@@ -96,7 +100,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onPostExecute() {
+            public String onPostExecute() {
                 Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
 
                 list_tableaux = findViewById(R.id.list_tableaux);
@@ -104,10 +108,11 @@ public class MainActivity extends AppCompatActivity {
                 adapterTableaux = new AdapterTableaux(boardList); // 使用空列表初始化adapter
                 list_tableaux.setAdapter(adapterTableaux);
 
-                /*
-                if (adapterTableaux != null) {
-                    adapterTableaux.notifyDataSetChanged(); // 通知适配器数据变更
-                } */
+                list_organisation = findViewById(R.id.list_organisation);
+                list_organisation.setLayoutManager(new LinearLayoutManager(MainActivity.this));
+                adapterOrganisation = new AdapterOrganisation(data_organisation,MainActivity.this);
+                list_organisation.setAdapter(adapterOrganisation);
+                return null;
             }
         }.execute();
     }
@@ -119,6 +124,9 @@ public class MainActivity extends AppCompatActivity {
         boardList = new ArrayList<>();
 
         if (user != null) {
+            String[] str_data_organisation = user.getIdOrganizations();
+            // change to json obj;
+            data_organisation = new ArrayList<>(Arrays.asList(str_data_organisation));
             userId = user.getId();
 
             for (String boardId : user.getIdBoards()) {
@@ -154,11 +162,12 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onPostExecute() {
+            public String onPostExecute() {
                 runOnUiThread(() -> {
                     adapterTableaux.notifyDataSetChanged();
                     Toast.makeText(MainActivity.this, "Board created", Toast.LENGTH_SHORT).show();
                 });
+                return null;
             }
         }.execute();
     }

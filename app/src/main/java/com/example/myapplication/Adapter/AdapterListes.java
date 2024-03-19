@@ -3,22 +3,15 @@ package com.example.myapplication.Adapter;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
-import com.example.myapplication.Tableaux;
-import com.example.myapplication.models.BList;
-import com.example.myapplication.models.Board;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.google.gson.JsonObject;
@@ -79,7 +72,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
 
         public ViewHolder(View itemView) {
             super(itemView);
-            list_name = itemView.findViewById(R.id.list_name);
+            list_name = itemView.findViewById(R.id.btn_organisation);
             btn_delete_list = itemView.findViewById(R.id.btn_d_list);
         }
     }
@@ -121,8 +114,9 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
                 }
 
                 @Override
-                public void onPostExecute() {
+                public String onPostExecute() {
 
+                    return null;
                 }
             }.execute();
         }

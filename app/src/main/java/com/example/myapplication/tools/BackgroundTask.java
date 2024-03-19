@@ -29,5 +29,5 @@ public abstract class BackgroundTask {
     }
 
     public abstract void doInBackground();
-    public abstract void onPostExecute();
+    public abstract String onPostExecute();
 }
