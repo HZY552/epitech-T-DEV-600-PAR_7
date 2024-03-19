@@ -18,6 +18,7 @@ import android.widget.Toast;
 import com.example.myapplication.Adapter.AdapterOrganisation;
 import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Board;
+import com.example.myapplication.models.Organizations;
 import com.example.myapplication.models.User;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
@@ -25,6 +26,7 @@ import com.example.myapplication.tools.Constants;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 
 import java.util.Arrays;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -41,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
     private AdapterOrganisation adapterOrganisation;
 
     private List<Board> boardList = new CopyOnWriteArrayList<>();
-    private ArrayList<String> data_organisation;
+    private ArrayList<Organizations> data_organisation;
 
     //private final Button add_board_button = findViewById(R.id.Add_Board);
 
@@ -122,11 +124,12 @@ public class MainActivity extends AppCompatActivity {
         User user = ApiConnector.MethodGet(url, User.class);
 
         boardList = new ArrayList<>();
+        data_organisation = new ArrayList<>();
 
         if (user != null) {
             String[] str_data_organisation = user.getIdOrganizations();
             // change to json obj;
-            data_organisation = new ArrayList<>(Arrays.asList(str_data_organisation));
+
             userId = user.getId();
 
             for (String boardId : user.getIdBoards()) {
@@ -135,12 +138,23 @@ public class MainActivity extends AppCompatActivity {
                 board.setId(boardId);
                 String url_board = "https://api.trello.com/1/boards/" + boardId  + "?key=" + Constants.api_key + "&token=" + Constants.api_token;
                 Board res_board = ApiConnector.MethodGet(url_board, Board.class);
-                System.out.println(res_board);
                 if (res_board != null){
                     board.setName(res_board.getName());
                 }
                 boardList.add(board);
             }
+
+            for (int i = 0;i < str_data_organisation.length;i++){
+                String api_organisation = "https://api.trello.com/1/organizations/" + str_data_organisation[i];
+                api_organisation += "?key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                Organizations organizations = ApiConnector.MethodGet(api_organisation,Organizations.class);
+
+                System.out.println(organizations.getDisplayName());
+                //System.out.println(organizations.getId());
+                //System.out.println(organizations.getName());
+                data_organisation.add(organizations);
+            };
         }
     }
 

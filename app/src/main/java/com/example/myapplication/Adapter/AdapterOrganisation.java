@@ -20,28 +20,13 @@ import java.util.List;
 
 public class AdapterOrganisation extends RecyclerView.Adapter<AdapterOrganisation.ViewHolder> {
 
-    private ArrayList<String> ListOrganisation;
+    private ArrayList<Organizations> ListOrganisation;
     private ArrayList<String> ListOrganisation_name = new ArrayList<>();
     private Context context;
 
-    public AdapterOrganisation(ArrayList<String> list, Context context){
+    public AdapterOrganisation(ArrayList<Organizations> list, Context context){
         this.ListOrganisation = list;
         this.context = context;
-
-        new BackgroundTask((Activity) context){
-
-            @Override
-            public void doInBackground() {
-                for (int i = 0;i < ListOrganisation.size();i++){
-                    ListOrganisation_name.add(get_name(ListOrganisation.get(i)));
-                }
-            }
-
-            @Override
-            public String onPostExecute() {
-                return null;
-            }
-        }.execute();
     }
     @NonNull
     @Override
@@ -52,7 +37,8 @@ public class AdapterOrganisation extends RecyclerView.Adapter<AdapterOrganisatio
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        holder.btn_organisation.setText(ListOrganisation.get(position));
+        //System.out.println(ListOrganisation.get(position).getId());
+        holder.btn_organisation.setText(ListOrganisation.get(position).getDisplayName());
     }
 
     @Override
