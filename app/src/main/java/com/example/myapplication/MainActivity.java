@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -74,7 +75,10 @@ public class MainActivity extends AppCompatActivity {
                 } else if (id == R.id.nav_board) {
                     // Handle the gallery action
                 } else if (id == R.id.nav_workspaces) {
-                    // Handle the settings action
+                    Intent intent = new Intent(MainActivity.this, OrganizationsActivity.class);
+                    intent.putExtra("organizations_data", data_organisation);
+                    startActivity(intent);
+                    return true;
                 }
                 drawerLayout.closeDrawers(); // Close the navigation drawer when item is selected
                 return true;
@@ -103,17 +107,23 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public String onPostExecute() {
-                Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
+                if (!isFinishing()) { // If activity is not finishing, proceed
+                    Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
 
-                list_tableaux = findViewById(R.id.list_tableaux);
-                list_tableaux.setLayoutManager(new LinearLayoutManager(MainActivity.this));
-                adapterTableaux = new AdapterTableaux(boardList); // 使用空列表初始化adapter
-                list_tableaux.setAdapter(adapterTableaux);
+                    list_tableaux = findViewById(R.id.list_tableaux);
+                    if (list_tableaux != null) {
+                        list_tableaux.setLayoutManager(new LinearLayoutManager(MainActivity.this));
+                        adapterTableaux = new AdapterTableaux(boardList);
+                        list_tableaux.setAdapter(adapterTableaux);
+                    }
 
-                list_organisation = findViewById(R.id.list_organisation);
-                list_organisation.setLayoutManager(new LinearLayoutManager(MainActivity.this));
-                adapterOrganisation = new AdapterOrganisation(data_organisation,MainActivity.this);
-                list_organisation.setAdapter(adapterOrganisation);
+                    list_organisation = findViewById(R.id.list_organisation);
+                    if (list_organisation != null) {
+                        list_organisation.setLayoutManager(new LinearLayoutManager(MainActivity.this));
+                        adapterOrganisation = new AdapterOrganisation(data_organisation, MainActivity.this);
+                        list_organisation.setAdapter(adapterOrganisation);
+                    }
+                }
                 return null;
             }
         }.execute();
@@ -207,4 +217,7 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    public ArrayList<Organizations> getData_organisation() {
+        return data_organisation;
+    }
 }
