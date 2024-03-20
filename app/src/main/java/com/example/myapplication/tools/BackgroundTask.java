@@ -6,6 +6,7 @@ public abstract class BackgroundTask {
 
     private Activity activity;
 
+
     public BackgroundTask(Activity activity) {
         this.activity = activity;
     }
