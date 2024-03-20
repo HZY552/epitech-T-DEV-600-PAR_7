@@ -18,8 +18,13 @@ import com.example.myapplication.tools.BackgroundTask;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
     private Context context;
@@ -76,9 +81,29 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
                     JsonObject cardJson = cards_data.get(i).getAsJsonObject();
                     String name = cardJson.get("name").getAsString();
                     String id = cardJson.get("id").getAsString();
+
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+                    sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+
                     Cards card = new Cards();
                     card.setName(name);
                     card.setId(id);
+
+                    if (!cardJson.get("due").isJsonNull()){
+                        String dueString = cardJson.get("due").getAsString();
+                        if (!"null".equals(dueString)){
+                            try{
+                                dueString = dueString.replace("\"","");
+                                Date dueDate = sdf.parse(dueString);
+                                card.setDue(dueDate);
+                            }catch (ParseException e){
+                                e.printStackTrace();
+                            }
+                        }
+                    }else {
+                        card.setDue(null);
+                    }
+
                     cardsList.add(card);
                 }
             }

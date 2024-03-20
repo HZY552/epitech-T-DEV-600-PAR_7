@@ -80,6 +80,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     public static class ViewHolder extends RecyclerView.ViewHolder {
         Button list_name;
         Button btn_delete_list;
+        Button btn_add_card;
 
         RecyclerView list_cards;
 
@@ -88,6 +89,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
             list_name = itemView.findViewById(R.id.btn_organisation);
             btn_delete_list = itemView.findViewById(R.id.btn_d_list);
             list_cards = itemView.findViewById(R.id.list_cards);
+            btn_add_card = itemView.findViewById(R.id.btn_add_card);
         }
     }
 

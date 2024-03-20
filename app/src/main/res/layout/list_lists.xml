@@ -27,13 +27,13 @@
                 android:id="@+id/list_cards"
                 android:layout_width="319dp"
                 android:layout_height="418dp"
-                app:layout_constraintBottom_toTopOf="@+id/button"
+                app:layout_constraintBottom_toTopOf="@+id/btn_add_card"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/btn_organisation" />
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/btn_add_card"
                 android:layout_width="283dp"
                 android:layout_height="38dp"
                 android:text="Add a card"
