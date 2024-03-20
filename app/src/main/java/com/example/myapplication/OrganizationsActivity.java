@@ -57,10 +57,11 @@ public class OrganizationsActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(MenuItem menuItem) {
                 int id = menuItem.getItemId();
                 if (id == R.id.nav_home) {
-
+                    Intent intent2 = new Intent(OrganizationsActivity.this, MainActivity.class);
+                    startActivity(intent2);
                 } else if (id == R.id.nav_board) {
-                    Intent intent = new Intent(OrganizationsActivity.this, MainActivity.class);
-                    startActivity(intent);
+                    Intent intent2 = new Intent(OrganizationsActivity.this, MainActivity.class);
+                    startActivity(intent2);
                 } else if (id == R.id.nav_workspaces) {
 
                 }
