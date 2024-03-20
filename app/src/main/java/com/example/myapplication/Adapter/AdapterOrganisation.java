@@ -55,6 +55,7 @@ public class AdapterOrganisation extends RecyclerView.Adapter<AdapterOrganisatio
         }
     }
 
+
     public String get_name(String id){
         String url = "https://api.trello.com/1/organizations/" + id;
         url += "?key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
