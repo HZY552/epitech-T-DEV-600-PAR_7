@@ -37,11 +37,9 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
     private String userId = null;
     private DrawerLayout drawerLayout;
-
     private RecyclerView list_tableaux,list_organisation;
     private AdapterTableaux adapterTableaux;
     private AdapterOrganisation adapterOrganisation;
-
     private List<Board> boardList = new CopyOnWriteArrayList<>();
     private ArrayList<Organizations> data_organisation;
 

@@ -9,19 +9,24 @@ import android.view.ViewGroup;
 import android.widget.Button;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
+import com.example.myapplication.models.Cards;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder> {
 
     private List<com.example.myapplication.models.List> BdataList;
     private Context context;
+    private String card_id;
 
     public AdapterListes(List<com.example.myapplication.models.List> dataList,Context context) {
         this.BdataList = dataList;
@@ -45,6 +50,8 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
             holder.list_name.setText(list.getName());
         }
 
+        get_cards(list.getId());
+
         holder.list_name.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -59,6 +66,10 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
                 notification_delete(list.getName(), list.getId(), v);
             }
         });
+
+        holder.list_cards.setLayoutManager(new LinearLayoutManager(context));
+        AdapterCards adapterCards = new AdapterCards(context,this.card_id);
+        holder.list_cards.setAdapter(adapterCards);
     }
 
     @Override
@@ -70,11 +81,19 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         Button list_name;
         Button btn_delete_list;
 
+        RecyclerView list_cards;
+
         public ViewHolder(View itemView) {
             super(itemView);
             list_name = itemView.findViewById(R.id.btn_organisation);
             btn_delete_list = itemView.findViewById(R.id.btn_d_list);
+            list_cards = itemView.findViewById(R.id.list_cards);
         }
+    }
+
+    public void get_cards(String id){
+        System.out.println(id);
+        this.card_id = id;
     }
 
     protected void notification_delete(String name,String listId,View view){
