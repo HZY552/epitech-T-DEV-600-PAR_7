@@ -34,7 +34,6 @@ public class AdapterTableaux extends RecyclerView.Adapter<AdapterTableaux.ViewHo
     @Override
     public void onBindViewHolder(@NonNull AdapterTableaux.ViewHolder holder, int position) {
         Board board = dataList.get(position);
-
         holder.btn_tableaux.setText(board.getName());
 
         holder.btn_tableaux.setOnClickListener(new View.OnClickListener() {

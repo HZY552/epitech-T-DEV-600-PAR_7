@@ -55,7 +55,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         holder.list_name.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                System.out.println("ok");
+
             }
         });
 
@@ -70,11 +70,41 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         holder.list_cards.setLayoutManager(new LinearLayoutManager(context));
         AdapterCards adapterCards = new AdapterCards(context,this.card_id);
         holder.list_cards.setAdapter(adapterCards);
+
+        holder.btn_add_card.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                new BackgroundTask((Activity) context){
+
+                    @Override
+                    public void doInBackground() {
+                        add_card(list.getId(),"Test");
+                    }
+
+                    @Override
+                    public String onPostExecute() {
+                        notifyDataSetChanged();
+                        return null;
+                    }
+                }.execute();
+            }
+        });
     }
 
     @Override
     public int getItemCount() {
         return BdataList.size();
+    }
+
+    public void add_card(String list_id,String name){
+        String url = "https://api.trello.com/1/cards?idList=" + list_id + "&name=" + name;
+        url += "&key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
+
+        Object payload = new Object();
+
+        Cards new_card = ApiConnector.MethodPost(url, payload, Cards.class);
+
+        System.out.println(new_card);
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -94,7 +124,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     }
 
     public void get_cards(String id){
-        System.out.println(id);
+
         this.card_id = id;
     }
 
@@ -128,8 +158,6 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
                     JsonObject jsonPayload = new JsonObject();
 
                     JsonObject obj = ApiConnector.MethodPutJsonObject(url,jsonPayload);
-
-                    System.out.println(obj);
 
                     updateListClosedStatus(id,true);
                 }
