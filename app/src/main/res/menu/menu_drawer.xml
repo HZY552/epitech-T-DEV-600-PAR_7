@@ -7,15 +7,15 @@
             android:id="@+id/nav_home"
             android:title="@string/app_home" />
         <item
-            android:id="@+id/nav_tableaux"
-            android:title="@string/app_vostableaux" />
+            android:id="@+id/nav_board"
+            android:title="Board" />
         <item
-            android:id="@+id/nav_profile"
-            android:title="@string/app_profileetvisibilite" />
+            android:id="@+id/nav_workspaces"
+            android:title="Workspaces" />
         <item
-            android:id="@+id/nav_setting"
+            android:id="@+id/nav_settings"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:title="@string/app_setting" />
+            android:title="Settings" />
     </group>
 </menu>
