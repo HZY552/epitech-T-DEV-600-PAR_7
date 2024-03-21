@@ -2,6 +2,7 @@ package com.example.myapplication.Adapter;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.Button;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.ListTableaux;
 import com.example.myapplication.R;
 import com.example.myapplication.models.Organizations;
 import com.example.myapplication.tools.ApiConnector;
@@ -39,6 +41,17 @@ public class AdapterOrganisation extends RecyclerView.Adapter<AdapterOrganisatio
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         //System.out.println(ListOrganisation.get(position).getId());
         holder.btn_organisation.setText(ListOrganisation.get(position).getDisplayName());
+
+        holder.btn_organisation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int adapterPosition = holder.getAdapterPosition();
+                Intent intent = new Intent(view.getContext(), ListTableaux.class);
+                intent.putExtra("WORKE_ID",ListOrganisation.get(adapterPosition).getId());
+                intent.putExtra("WORK_NAME",ListOrganisation.get(adapterPosition).getDisplayName());
+                view.getContext().startActivity(intent);
+            }
+        });
     }
 
     @Override
