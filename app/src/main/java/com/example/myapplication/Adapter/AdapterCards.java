@@ -9,10 +9,12 @@ import android.content.Context;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
 import com.example.myapplication.models.Cards;
+import com.example.myapplication.models.Label;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.google.gson.JsonArray;
@@ -50,6 +52,10 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
     public void onBindViewHolder(@NonNull AdapterCards.ViewHolder holder, int position) {
         Cards card = cardsList.get(position);
         holder.tv_name.setText(card.getName());
+
+        holder.list_label.setLayoutManager(new LinearLayoutManager(context));
+        AdapterLabels adapterLabels = new AdapterLabels(context,card.getLabels());
+        holder.list_label.setAdapter(adapterLabels);
     }
 
     @Override
@@ -59,9 +65,11 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tv_name;
+        RecyclerView list_label;
         public ViewHolder(View itemView) {
             super(itemView);
             tv_name = itemView.findViewById(R.id.textview_card_name);
+            list_label = itemView.findViewById(R.id.list_lable);
         }
     }
 
@@ -81,6 +89,18 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
                     JsonObject cardJson = cards_data.get(i).getAsJsonObject();
                     String name = cardJson.get("name").getAsString();
                     String id = cardJson.get("id").getAsString();
+                    JsonArray labels = cardJson.get("labels").getAsJsonArray();
+                    List<Label> labelList = new ArrayList<>();
+
+                    for(int z = 0;z < labels.size();z++){
+                        Label label = new Label();
+                        JsonObject obj = labels.get(z).getAsJsonObject();
+                        String label_id = obj.get("id").getAsString();
+                        label.setId(label_id);
+                        String label_color = obj.get("color").getAsString();
+                        label.setColor(label_color);
+                        labelList.add(label);
+                    }
 
                     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
                     sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -88,6 +108,7 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
                     Cards card = new Cards();
                     card.setName(name);
                     card.setId(id);
+                    card.setLabels(labelList);
 
                     if (!cardJson.get("due").isJsonNull()){
                         String dueString = cardJson.get("due").getAsString();
