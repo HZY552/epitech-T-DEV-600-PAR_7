@@ -45,7 +45,7 @@
 
     <Button
         android:id="@+id/add_list"
-        android:layout_width="100dp"
+        android:layout_width="106dp"
         android:layout_height="47dp"
         android:text="AddList"
         app:layout_constraintBottom_toBottomOf="parent"

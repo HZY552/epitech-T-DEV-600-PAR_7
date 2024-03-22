@@ -35,6 +35,7 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
 
     private List<Cards> cardsList;
 
+
     public AdapterCards(Context context,String cards_id){
         this.context = context;
         this.cards_id = cards_id;
@@ -53,10 +54,20 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
         Cards card = cardsList.get(position);
         holder.tv_name.setText(card.getName());
 
+        // Format et affichage de la date
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+        if (card.getDue() != null) {
+            String dueDateString = sdf.format(card.getDue());
+            holder.tv_dueDate.setText(dueDateString);
+        } else {
+            holder.tv_dueDate.setText("Pas de date"); // Ou laissez-le vide ou comme vous préférez
+        }
+
         holder.list_label.setLayoutManager(new LinearLayoutManager(context));
-        AdapterLabels adapterLabels = new AdapterLabels(context,card.getLabels());
+        AdapterLabels adapterLabels = new AdapterLabels(context, card.getLabels());
         holder.list_label.setAdapter(adapterLabels);
     }
+
 
     @Override
     public int getItemCount() {
@@ -66,10 +77,12 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tv_name;
         RecyclerView list_label;
+        TextView tv_dueDate;
         public ViewHolder(View itemView) {
             super(itemView);
             tv_name = itemView.findViewById(R.id.textview_card_name);
             list_label = itemView.findViewById(R.id.list_lable);
+            tv_dueDate = itemView.findViewById(R.id.textview_card_due_date);
         }
     }
 
@@ -136,4 +149,7 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
             }
         }.execute();
     }
+
 }
+
+
