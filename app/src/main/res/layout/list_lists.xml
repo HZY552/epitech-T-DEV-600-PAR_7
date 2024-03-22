@@ -25,14 +25,14 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/list_cards"
-                android:layout_width="match_parent"
-                android:layout_height="286dp"
+                android:layout_width="282dp"
+                android:layout_height="301dp"
                 app:layout_constraintBottom_toTopOf="@+id/btn_add_card"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintHorizontal_bias="0.433"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/btn_organisation"
-                app:layout_constraintVertical_bias="0.0" />
+                app:layout_constraintVertical_bias="1.0" />
 
             <Button
                 android:id="@+id/btn_add_card"
@@ -41,10 +41,10 @@
                 android:text="Add a card"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.505"
+                app:layout_constraintHorizontal_bias="0.511"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.854" />
+                app:layout_constraintVertical_bias="0.89" />
 
             <Button
                 android:id="@+id/btn_d_list"

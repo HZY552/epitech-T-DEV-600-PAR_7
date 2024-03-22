@@ -7,6 +7,20 @@
     android:layout_height="match_parent"
     tools:context=".ListTableaux">
 
+
+    <ImageView
+        android:id="@+id/backgroundImage"
+        android:scaleType = "centerCrop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/page1trello"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:layout_editor_absoluteX="0dp" />
+
+
     <TextView
         android:id="@+id/title_worker"
         android:layout_width="wrap_content"
@@ -31,15 +45,19 @@
         app:layout_constraintTop_toBottomOf="@+id/title_worker"
         app:layout_constraintVertical_bias="0.146" />
 
-    <Button
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btn_add_board_work"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Add Board"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.98"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.994" />
+        app:layout_constraintVertical_bias="0.989"
+        android:clickable="true"
+        app:srcCompat="@android:drawable/ic_input_add" />
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

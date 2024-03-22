@@ -21,6 +21,7 @@ import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Board;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -34,7 +35,7 @@ public class ListTableaux extends AppCompatActivity {
 
     private List<Board> list_tableaux = new ArrayList<>();
     private AdapterTableaux adapterTableaux;
-    private Button btn_add_board_work;
+    private FloatingActionButton btn_add_board_work;
     private String WORK_ID;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
