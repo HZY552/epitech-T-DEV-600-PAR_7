@@ -12,11 +12,13 @@
         android:layout_height="75dp"
         android:layout_marginBottom="20dp"
         android:layout_weight="1"
-        android:paddingBottom="20dp">
+        android:paddingBottom="20dp"
+        >
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="74dp"
+            android:gravity="center"
             android:orientation="horizontal">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -24,42 +26,32 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
 
-                <Button
-                    android:id="@+id/textview_card_name"
-                    android:layout_width="243dp"
-                    android:layout_height="38dp"
-                    android:layout_weight="1"
-                    android:text="Button"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="@+id/list_lable"
-                    app:layout_constraintHorizontal_bias="0.552"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.0" />
 
                 <TextView
-                    android:id="@+id/textView2"
-                    android:layout_width="238dp"
-                    android:layout_height="35dp"
+                    android:id="@+id/textview_card_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="51dp"
                     android:layout_weight="1"
                     android:text="TextView"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.092"
+                    app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.974" />
+                    app:layout_constraintVertical_bias="1.0" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/list_lable"
-                    android:layout_width="115dp"
-                    android:layout_height="36dp"
+                    android:layout_width="63dp"
+                    android:layout_height="14dp"
+                    android:clickable="true"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.619"
-                    app:layout_constraintStart_toEndOf="@+id/textView2"
+                    app:layout_constraintHorizontal_bias="0.02"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="1.0" />
+                    app:layout_constraintVertical_bias="0.15" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>

@@ -108,12 +108,6 @@ public class MainActivity extends AppCompatActivity {
                 if (!isFinishing()) { // If activity is not finishing, proceed
                     Toast.makeText(MainActivity.this, userId, Toast.LENGTH_SHORT).show();
 
-                    list_tableaux = findViewById(R.id.list_tableaux);
-                    if (list_tableaux != null) {
-                        list_tableaux.setLayoutManager(new LinearLayoutManager(MainActivity.this));
-                        adapterTableaux = new AdapterTableaux(boardList);
-                        list_tableaux.setAdapter(adapterTableaux);
-                    }
 
                     list_organisation = findViewById(R.id.list_organisation);
                     if (list_organisation != null) {

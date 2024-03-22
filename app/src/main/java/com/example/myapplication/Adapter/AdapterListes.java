@@ -130,7 +130,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
 
     protected void notification_delete(String name,String listId,View view){
         android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext());
-        builder.setTitle("Delete List" + name);
+        builder.setTitle("Delete list '" + name + "'");
 
         builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
             @Override

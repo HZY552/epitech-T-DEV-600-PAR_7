@@ -21,18 +21,21 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="457dp">
+            android:layout_height="457dp"
+            
+            >
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/list_cards"
-                android:layout_width="282dp"
-                android:layout_height="301dp"
+                android:layout_width="284dp"
+                android:layout_height="313dp"
                 app:layout_constraintBottom_toTopOf="@+id/btn_add_card"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.433"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/btn_organisation"
                 app:layout_constraintVertical_bias="1.0" />
+
 
             <Button
                 android:id="@+id/btn_add_card"
@@ -44,17 +47,21 @@
                 app:layout_constraintHorizontal_bias="0.511"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.89" />
+                app:layout_constraintVertical_bias="0.914" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_d_list"
-                android:layout_width="26dp"
-                android:layout_height="34dp"
-                android:layout_weight="1"
-                android:text="Delete"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/round_button"
+                android:gravity="center"
+                android:text="X"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.94"
+                app:layout_constraintHorizontal_bias="0.953"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="0.035" />
