@@ -60,7 +60,6 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         });
 
         holder.btn_delete_list.setOnClickListener(new View.OnClickListener(){
-
             @Override
             public void onClick(View v) {
                 notification_delete(list.getName(), list.getId(), v);
