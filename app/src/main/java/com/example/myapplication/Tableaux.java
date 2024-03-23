@@ -7,12 +7,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Point;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.view.Window;
+import android.view.WindowManager;
 
 import com.example.myapplication.Adapter.AdapterListes;
 import com.example.myapplication.models.Board;
@@ -193,7 +197,7 @@ public class Tableaux extends AppCompatActivity {
     }
 
     protected void create_list_inputDialog(){
-        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this, R.style.CustomAlertDialog);
         builder.setTitle("Create New List");
 
         final EditText inputField = new EditText(this);
@@ -211,6 +215,22 @@ public class Tableaux extends AppCompatActivity {
 
         android.app.AlertDialog dialog = builder.create();
         dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
+
     }
 
     protected void create_list(final String name){

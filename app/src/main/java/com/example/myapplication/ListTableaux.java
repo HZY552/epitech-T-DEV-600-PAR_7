@@ -2,8 +2,12 @@ package com.example.myapplication;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.graphics.Point;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -128,7 +132,7 @@ public class ListTableaux extends AppCompatActivity {
     }
 
     protected void create_board_inputDialog(){
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.CustomAlertDialog);
         builder.setTitle("Create New Board");
 
         final EditText inputField = new EditText(this);
@@ -146,5 +150,20 @@ public class ListTableaux extends AppCompatActivity {
 
         AlertDialog dialog = builder.create();
         dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
     }
 }
