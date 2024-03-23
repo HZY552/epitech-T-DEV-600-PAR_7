@@ -190,7 +190,7 @@ public class MainActivity extends AppCompatActivity {
 
     protected void create_board_inputDialog(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Create New Board");
+        builder.setTitle("Create New Workspaces");
 
         final EditText inputField = new EditText(this);
         builder.setView(inputField);
@@ -199,7 +199,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 String inputText = inputField.getText().toString();
-                create_board(inputText);
+                create_new_workspaces(inputText);
             }
         });
 
@@ -207,6 +207,27 @@ public class MainActivity extends AppCompatActivity {
 
         AlertDialog dialog = builder.create();
         dialog.show();
+    }
+
+    protected void create_new_workspaces(String name){
+        new BackgroundTask(MainActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/organizations?displayName=" + name;
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                Organizations organizations = ApiConnector.MethodPost(url,new JsonObject(),Organizations.class);
+
+                data_organisation.add(organizations);
+            }
+
+            @Override
+            public String onPostExecute() {
+                adapterOrganisation.notifyDataSetChanged();
+                return null;
+            }
+        }.execute();
     }
 
     public ArrayList<Organizations> getData_organisation() {
