@@ -42,7 +42,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/list_lable"
                     android:layout_width="338dp"
-                    android:layout_height="27dp"
+                    android:layout_height="wrap_content"
                     android:clickable="true"
                     app:layout_constraintBottom_toTopOf="@+id/textview_card_name"
                     app:layout_constraintEnd_toEndOf="parent"

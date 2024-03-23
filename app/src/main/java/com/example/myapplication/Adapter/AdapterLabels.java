@@ -34,9 +34,9 @@ public class AdapterLabels extends RecyclerView.Adapter<AdapterLabels.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Label label = list_label.get(position);
-        holder.label_color.setText(label.getColor());
+        //holder.label_color.setText(label.getColor());
         holder.label_color.setBackgroundColor(Color.parseColor(label.getColor()));
-        holder.label_color.setTextColor(Color.WHITE);
+        //holder.label_color.setTextColor(Color.WHITE);
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
