@@ -19,8 +19,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.Adapter.AdapterLabelUpdate;
+import com.example.myapplication.Adapter.AdapterLabels;
 import com.example.myapplication.models.Cards;
+import com.example.myapplication.models.Label;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.google.gson.JsonObject;
@@ -38,6 +43,10 @@ public class CardActivity extends AppCompatActivity {
     private EditText et_name,et_desc;
     private CalendarView calendarDue;
     private Switch sw_closed;
+
+    private RecyclerView list_label_update;
+
+    private AdapterLabelUpdate adapterLableUpdate;
 
     private Cards cards;
 
@@ -65,6 +74,7 @@ public class CardActivity extends AppCompatActivity {
         et_desc = findViewById(R.id.et_desc);
         sw_closed = findViewById(R.id.sw_closed);
         btn_update_card = findViewById(R.id.btn_update_card);
+        list_label_update = findViewById(R.id.list_label_update);
 
         b_delete_card.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -92,7 +102,7 @@ public class CardActivity extends AppCompatActivity {
                 calendar.set(Calendar.MILLISECOND, 0);
 
                 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault());
-                dateFormat.setTimeZone(TimeZone.getTimeZone("UTC")); // 确保时间是以UTC格式输出
+                dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
 
                 dueDateTime = dateFormat.format(calendar.getTime());
             }
@@ -165,6 +175,11 @@ public class CardActivity extends AppCompatActivity {
                 card_name.setText("Card : " + name);
                 et_name.setText(name);
                 et_desc.setText(cards.getDesc());
+
+                list_label_update.setLayoutManager(new LinearLayoutManager(CardActivity.this));
+                adapterLableUpdate = new AdapterLabelUpdate(CardActivity.this, cards.getLabels());
+                list_label_update.setAdapter(adapterLableUpdate);
+
                 return null;
             }
         }.execute();
