@@ -68,7 +68,7 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
     }
 
     protected void update_dialog_label(View view, String id) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, R.style.CustomAlertDialog);
         builder.setTitle("Update Label");
 
         View dialogView = LayoutInflater.from(view.getContext()).inflate(R.layout.dialog_label, null);
