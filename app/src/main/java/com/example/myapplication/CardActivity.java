@@ -203,7 +203,7 @@ public class CardActivity extends AppCompatActivity {
                 et_desc.setText(cards.getDesc());
 
                 list_label_update.setLayoutManager(new LinearLayoutManager(CardActivity.this));
-                adapterLableUpdate = new AdapterLabelUpdate(CardActivity.this, cards.getLabels());
+                adapterLableUpdate = new AdapterLabelUpdate(CardActivity.this, cards.getLabels(),cards.getId());
                 list_label_update.setAdapter(adapterLableUpdate);
 
                 list_labels_on_borad = new ArrayList<>();

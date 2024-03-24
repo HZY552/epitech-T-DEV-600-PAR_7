@@ -32,11 +32,14 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
     private Context context;
     private List<Label> lables;
 
+    private String id_card;
+
     final String[] colorNames = {"red", "green", "yellow", "blue"};
 
-    public AdapterLabelUpdate(Context context,List<Label> labels){
+    public AdapterLabelUpdate(Context context,List<Label> labels,String id_card){
         this.context = context;
         this.lables = labels;
+        this.id_card = id_card;
     }
     @NonNull
     @Override
@@ -77,6 +80,13 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
         ArrayAdapter<String> adapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, colorNames);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         colorSpinner.setAdapter(adapter);
+
+        builder.setNeutralButton("Remove", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                remove_label(id_card,id);
+            }
+        });
 
         builder.setPositiveButton("Update", new DialogInterface.OnClickListener() {
             @Override
@@ -135,5 +145,33 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
             }
         }.execute();
 
+    }
+
+
+    public void remove_label(String id_card,String id_label){
+        new BackgroundTask((Activity) context){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/cards/" + id_card + "/idLabels/" + id_label;
+
+                url += "?key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
+
+                ApiConnector.MethodDelete(url,Label.class);
+
+                String url_reload = "https://api.trello.com/1/cards/" + id_card;
+                url_reload += "?key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
+
+                Cards cards = ApiConnector.MethodGet(url_reload,Cards.class);
+
+                lables = cards.getLabels();
+            }
+
+            @Override
+            public String onPostExecute() {
+                notifyDataSetChanged();
+                return null;
+            }
+        }.execute();
     }
 }
