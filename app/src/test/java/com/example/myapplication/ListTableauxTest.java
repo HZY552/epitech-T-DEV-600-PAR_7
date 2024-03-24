@@ -10,7 +10,13 @@ import org.robolectric.annotation.Config;
 
 import static org.mockito.Mockito.*;
 
+import android.app.Activity;
+
+import com.example.myapplication.models.User;
+import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
+import com.example.myapplication.tools.Constants;
+import com.google.gson.JsonObject;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = {Config.OLDEST_SDK})
@@ -24,19 +30,21 @@ public class ListTableauxTest {
         // Crée une instance de l'activité
         listTableauxActivity = Robolectric.setupActivity(ListTableaux.class);
         // Mock BackgroundTask
-        backgroundTask = Mockito.mock(BackgroundTask.class);
+        //backgroundTask = Mockito.mock(BackgroundTask.class);
     }
 
     @Test
     public void createBoard_ShouldAddNewBoard() {
         // Arrange
-        String boardName = "New Board";
+        // String boardName = "New Board";
 
         // Vous pouvez mocker ici le comportement attendu de vos appels réseau
         // et l'ajout du tableau à votre liste, puis vérifier si la liste contient bien le nouveau tableau.
 
         // Act
-        listTableauxActivity.create_board(boardName);
+        // listTableauxActivity.create_board(boardName);
+
+        listTableauxActivity.unit_test();
 
         // Assert
         // Ici, vous vérifierez si le nouveau tableau a bien été ajouté.

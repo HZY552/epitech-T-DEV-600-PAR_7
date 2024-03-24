@@ -94,6 +94,8 @@ public class ListTableaux extends AppCompatActivity {
                 dialog_deleteWorkSpace();
             }
         });
+
+        unit_test();
     }
 
     private void get_tableaux_from_board(String id){
@@ -293,5 +295,9 @@ public class ListTableaux extends AppCompatActivity {
                 return null;
             }
         }.execute();
+    }
+
+    public void unit_test(){
+        System.out.println("test");
     }
 }
