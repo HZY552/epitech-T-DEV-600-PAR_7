@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.Adapter.AdapterLabelUpdate;
 import com.example.myapplication.Adapter.AdapterLabels;
+import com.example.myapplication.Adapter.AdapterMember;
 import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Cards;
 import com.example.myapplication.models.Label;
@@ -55,7 +56,7 @@ public class CardActivity extends AppCompatActivity {
     private CalendarView calendarDue;
     private Switch sw_closed;
 
-    private RecyclerView list_label_update;
+    private RecyclerView list_label_update,list_member;
 
     private AdapterLabelUpdate adapterLableUpdate;
 
@@ -65,7 +66,7 @@ public class CardActivity extends AppCompatActivity {
 
     private List<Label> list_labels_on_borad;
 
-    private JsonArray list_jsonArray;
+    private JsonArray list_jsonArray,l_member;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,6 +94,7 @@ public class CardActivity extends AppCompatActivity {
         btn_update_card = findViewById(R.id.btn_update_card);
         list_label_update = findViewById(R.id.list_label_update);
         btn_add_label = findViewById(R.id.btn_add_label);
+        list_member = findViewById(R.id.list_member);
 
         b_delete_card.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -143,6 +145,8 @@ public class CardActivity extends AppCompatActivity {
                 update_dialog_label(view);
             }
         });
+
+        get_member();
     }
 
     public void delete_card(String id){
@@ -316,6 +320,27 @@ public class CardActivity extends AppCompatActivity {
             public String onPostExecute() {
                 load_card();
                 adapterLableUpdate.notifyDataSetChanged();
+                return null;
+            }
+        }.execute();
+    }
+
+    public void get_member(){
+        new BackgroundTask(CardActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/cards/" + id + "/members";
+                url += "?key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+                System.out.println(url);
+                l_member = ApiConnector.MethodGetJsonArray(url);
+            }
+
+            @Override
+            public String onPostExecute() {
+                list_member.setLayoutManager(new LinearLayoutManager(CardActivity.this));
+                AdapterMember adapterMember = new AdapterMember(CardActivity.this,l_member);
+                list_member.setAdapter(adapterMember);
                 return null;
             }
         }.execute();
