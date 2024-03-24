@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.Adapter.AdapterLabelUpdate;
 import com.example.myapplication.Adapter.AdapterLabels;
+import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Cards;
 import com.example.myapplication.models.Label;
 import com.example.myapplication.tools.ApiConnector;
@@ -234,12 +235,13 @@ public class CardActivity extends AppCompatActivity {
                 url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
 
                 JsonObject obj = ApiConnector.MethodPutJsonObject(url,new JsonObject());
-
-                System.out.println(obj);
             }
 
             @Override
             public String onPostExecute() {
+                Intent intent = new Intent(CardActivity.this,Tableaux.class);
+                intent.putExtra("BOARD_ID",idBoard);
+                startActivity(intent);
                 return null;
             }
         }.execute();
