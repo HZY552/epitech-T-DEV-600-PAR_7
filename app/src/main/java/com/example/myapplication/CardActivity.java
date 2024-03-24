@@ -3,11 +3,14 @@ package com.example.myapplication;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CalendarView;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,17 +31,20 @@ import com.example.myapplication.models.Cards;
 import com.example.myapplication.models.Label;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
 public class CardActivity extends AppCompatActivity {
     private String name,id,dueDateTime,is_closed = "false";
     private TextView card_name;
-    private Button b_delete_card,btn_update_card;
+    private Button b_delete_card,btn_update_card,btn_add_label;
     private String idBoard;
     private EditText et_name,et_desc;
     private CalendarView calendarDue;
@@ -49,6 +55,12 @@ public class CardActivity extends AppCompatActivity {
     private AdapterLabelUpdate adapterLableUpdate;
 
     private Cards cards;
+
+    final String[] colorNames = {"red", "green", "yellow", "blue"};
+
+    private List<Label> list_labels_on_borad;
+
+    private JsonArray list_jsonArray;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,6 +87,7 @@ public class CardActivity extends AppCompatActivity {
         sw_closed = findViewById(R.id.sw_closed);
         btn_update_card = findViewById(R.id.btn_update_card);
         list_label_update = findViewById(R.id.list_label_update);
+        btn_add_label = findViewById(R.id.btn_add_label);
 
         b_delete_card.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -116,6 +129,13 @@ public class CardActivity extends AppCompatActivity {
                 } else {
                     is_closed = "false";
                 }
+            }
+        });
+
+        btn_add_label.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                update_dialog_label(view);
             }
         });
     }
@@ -168,6 +188,12 @@ public class CardActivity extends AppCompatActivity {
                 url += "?key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
 
                 cards = ApiConnector.MethodGet(url,Cards.class);
+
+                String url_get_labels = "https://api.trello.com/1/boards/" + cards.getIdBoard() + "/labels";
+
+                url_get_labels += "?key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                list_jsonArray = ApiConnector.MethodGetJsonArray(url_get_labels);
             }
 
             @Override
@@ -179,6 +205,19 @@ public class CardActivity extends AppCompatActivity {
                 list_label_update.setLayoutManager(new LinearLayoutManager(CardActivity.this));
                 adapterLableUpdate = new AdapterLabelUpdate(CardActivity.this, cards.getLabels());
                 list_label_update.setAdapter(adapterLableUpdate);
+
+                list_labels_on_borad = new ArrayList<>();
+
+                for (int item = 0; item < list_jsonArray.size();item++){
+                    Label label = new Label();
+                    JsonObject obj = list_jsonArray.get(item).getAsJsonObject();
+                    label.setId(obj.get("id").getAsString());
+                    label.setName(obj.get("name").getAsString());
+                    label.setColor(obj.get("color").getAsString());
+                    label.setIdBoard(obj.get("idBoard").getAsString());
+
+                    list_labels_on_borad.add(label);
+                }
 
                 return null;
             }
@@ -201,6 +240,62 @@ public class CardActivity extends AppCompatActivity {
 
             @Override
             public String onPostExecute() {
+                return null;
+            }
+        }.execute();
+    }
+
+    protected void update_dialog_label(View view) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(CardActivity.this);
+        builder.setTitle("Update Label");
+
+        View dialogView = LayoutInflater.from(view.getContext()).inflate(R.layout.dialog_label, null);
+        builder.setView(dialogView);
+
+        final EditText inputField = dialogView.findViewById(R.id.input_label_name);
+
+        Spinner colorSpinner = dialogView.findViewById(R.id.color_spinner);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(CardActivity.this, android.R.layout.simple_spinner_item, colorNames);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        colorSpinner.setAdapter(adapter);
+
+        builder.setPositiveButton("Update", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                int selectedPosition = colorSpinner.getSelectedItemPosition();
+                String selectedColor = colorNames[selectedPosition];
+                for (int i = 0;i < list_labels_on_borad.size();i++){
+                    System.out.println(list_labels_on_borad.get(i).getColor());
+                    if (selectedColor.equals(list_labels_on_borad.get(i).getColor())){
+                        add_label(list_labels_on_borad.get(i).getId());
+                    }
+                }
+
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    protected void add_label(String label_id){
+        new BackgroundTask(CardActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/cards/" + id + "/idLabels" + "?value=" + label_id;
+
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                ApiConnector.MethodPostJsonObject(url,new JsonObject());
+            }
+
+            @Override
+            public String onPostExecute() {
+                load_card();
+                adapterLableUpdate.notifyDataSetChanged();
                 return null;
             }
         }.execute();

@@ -54,7 +54,7 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
         holder.btn_label_update.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                dialog_label(view,label.getId());
+                update_dialog_label(view,label.getId());
             }
         });
     }
@@ -64,24 +64,20 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
         return lables.size();
     }
 
-    protected void dialog_label(View view, String id) {
+    protected void update_dialog_label(View view, String id) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle("Update Label");
 
-        // 加载自定义布局
         View dialogView = LayoutInflater.from(view.getContext()).inflate(R.layout.dialog_label, null);
         builder.setView(dialogView);
 
-        // 配置EditText
         final EditText inputField = dialogView.findViewById(R.id.input_label_name);
 
-        // 配置Spinner
         Spinner colorSpinner = dialogView.findViewById(R.id.color_spinner);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, colorNames);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         colorSpinner.setAdapter(adapter);
 
-        // 设置正面按钮
         builder.setPositiveButton("Update", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -92,7 +88,6 @@ public class AdapterLabelUpdate extends RecyclerView.Adapter<AdapterLabelUpdate.
             }
         });
 
-        // 设置负面按钮
         builder.setNegativeButton("Cancel", null);
 
         AlertDialog dialog = builder.create();
