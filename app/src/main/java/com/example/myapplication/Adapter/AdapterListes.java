@@ -151,7 +151,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     }
 
     protected void create_card_inputDialog(String list_id,View view){
-        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext());
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext(), R.style.CustomAlertDialog);
         builder.setTitle("Create a new card ");
 
         final EditText inputField = new EditText(view.getContext());
@@ -171,6 +171,21 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
 
         android.app.AlertDialog dialog = builder.create();
         dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = ((Activity) context).getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
     }
 
     protected void delete_list(String id){

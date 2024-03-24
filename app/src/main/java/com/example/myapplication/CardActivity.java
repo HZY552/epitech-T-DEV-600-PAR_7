@@ -2,9 +2,13 @@ package com.example.myapplication;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Point;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CalendarView;
@@ -163,7 +167,7 @@ public class CardActivity extends AppCompatActivity {
     }
 
     protected void confirm_delete(){
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.CustomAlertDialog);
         builder.setTitle("Delete Board : " + name);
 
         builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
@@ -177,6 +181,20 @@ public class CardActivity extends AppCompatActivity {
 
         AlertDialog dialog = builder.create();
         dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
     }
 
     protected void load_card(){
@@ -246,7 +264,7 @@ public class CardActivity extends AppCompatActivity {
     }
 
     protected void update_dialog_label(View view) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(CardActivity.this);
+        AlertDialog.Builder builder = new AlertDialog.Builder(CardActivity.this, R.style.CustomAlertDialog);
         builder.setTitle("Update Label");
 
         View dialogView = LayoutInflater.from(view.getContext()).inflate(R.layout.dialog_label, null);
