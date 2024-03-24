@@ -65,7 +65,7 @@ public class ListTableaux extends AppCompatActivity {
         WORK_ID = getIntent().getStringExtra("WORKE_ID");
         String WORK_DISPLAY_NAME = getIntent().getStringExtra("WORK_NAME");
 
-        String title = "Boards of " + WORK_DISPLAY_NAME;
+        String title = WORK_DISPLAY_NAME;
         title_worker.setText(title);
 
         get_tableaux_from_board(WORK_ID);

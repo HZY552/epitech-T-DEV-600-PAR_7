@@ -46,4 +46,7 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.16.1")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    testImplementation ("org.mockito:mockito-core:3.3.3")
+    testImplementation ("androidx.test:core:1.2.0")
+    testImplementation ("org.robolectric:robolectric:4.3")
 }

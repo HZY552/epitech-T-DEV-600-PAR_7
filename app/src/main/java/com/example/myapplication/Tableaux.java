@@ -130,7 +130,7 @@ public class Tableaux extends AppCompatActivity {
     }
 
     protected void confirm_delete(){
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.CustomAlertDialog);
         builder.setTitle("Delete Board : " + res_board.getName());
 
         builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {

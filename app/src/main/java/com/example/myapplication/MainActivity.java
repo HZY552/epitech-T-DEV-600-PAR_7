@@ -41,6 +41,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
+    private String workspaceId, workspaceName;
     private String userId = null;
     private DrawerLayout drawerLayout;
     private RecyclerView list_tableaux,list_organisation;
@@ -67,6 +69,8 @@ public class MainActivity extends AppCompatActivity {
                 drawerLayout.openDrawer(GravityCompat.START);
             }
         });
+
+        workspaceId = getIntent().getStringExtra("idOrganization");
 
 
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
@@ -247,6 +251,79 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public String onPostExecute() {
                 adapterOrganisation.notifyDataSetChanged();
+                return null;
+            }
+        }.execute();
+    }
+
+    protected void delete_workspaces(String id){
+        new BackgroundTask(MainActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/organizations?id=" + workspaceId;
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                ApiConnector.MethodDelete(url, Organizations.class);
+            }
+
+            @Override
+            public String onPostExecute() {
+                Intent intent = new Intent(MainActivity.this,Organizations.class);
+                intent.putExtra("Organization_ID",workspaceId);
+                startActivity(intent);
+                return null;
+            }
+        }.execute();
+    }
+
+    protected void confirm_delete(){
+        androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(this, R.style.CustomAlertDialog);
+        builder.setTitle("Delete Workspace ? ");
+
+        builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                delete_workspaces(workspaceId);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        androidx.appcompat.app.AlertDialog dialog = builder.create();
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
+    }
+
+    protected void update_Organization(){
+        new BackgroundTask(MainActivity.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/boards/" + workspaceId;
+
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                JsonObject obj = ApiConnector.MethodPutJsonObject(url,new JsonObject());
+
+                System.out.println(obj);
+            }
+
+            @Override
+            public String onPostExecute() {
                 return null;
             }
         }.execute();
