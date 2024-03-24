@@ -1,12 +1,20 @@
 package com.example.myapplication.Adapter;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.graphics.Color;
+import android.graphics.Point;
+import android.util.Log;
+import android.view.Display;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -73,19 +81,7 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         holder.btn_add_card.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                new BackgroundTask((Activity) context){
-
-                    @Override
-                    public void doInBackground() {
-                        add_card(list.getId(),"Test");
-                    }
-
-                    @Override
-                    public String onPostExecute() {
-                        notifyDataSetChanged();
-                        return null;
-                    }
-                }.execute();
+                create_card_inputDialog(list.getId(),view);
             }
         });
     }
@@ -96,14 +92,24 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     }
 
     public void add_card(String list_id,String name){
-        String url = "https://api.trello.com/1/cards?idList=" + list_id + "&name=" + name;
-        url += "&key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
+        new BackgroundTask((Activity) context){
 
-        Object payload = new Object();
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/cards?idList=" + list_id + "&name=" + name;
+                url += "&key=" + context.getString(R.string.app_key) + "&token=" + context.getString(R.string.app_token);
 
-        Cards new_card = ApiConnector.MethodPost(url, payload, Cards.class);
+                Object payload = new Object();
 
-        System.out.println(new_card);
+                Cards new_card = ApiConnector.MethodPost(url, payload, Cards.class);
+            }
+
+            @Override
+            public String onPostExecute() {
+                notifyDataSetChanged();
+                return null;
+            }
+        }.execute();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -123,7 +129,6 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
     }
 
     public void get_cards(String id){
-
         this.card_id = id;
     }
 
@@ -131,10 +136,34 @@ public class AdapterListes extends RecyclerView.Adapter<AdapterListes.ViewHolder
         android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext());
         builder.setTitle("Delete list '" + name + "'");
 
+
         builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 delete_list(listId);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        android.app.AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    protected void create_card_inputDialog(String list_id,View view){
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(view.getContext());
+        builder.setTitle("Create a new card ");
+
+        final EditText inputField = new EditText(view.getContext());
+        inputField.setHint("Card Name");
+
+        builder.setView(inputField);
+
+        builder.setPositiveButton("Create", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String new_name = inputField.getText().toString();
+                add_card(list_id,new_name);
             }
         });
 
