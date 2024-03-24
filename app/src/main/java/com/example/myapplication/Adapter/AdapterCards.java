@@ -1,6 +1,7 @@
 package com.example.myapplication.Adapter;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,9 +10,11 @@ import android.content.Context;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.CardActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.models.Cards;
 import com.example.myapplication.models.Label;
@@ -66,6 +69,18 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
         holder.list_label.setLayoutManager(new LinearLayoutManager(context));
         AdapterLabels adapterLabels = new AdapterLabels(context, card.getLabels());
         holder.list_label.setAdapter(adapterLabels);
+
+        holder.card_cards.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(context, CardActivity.class);
+                intent.putExtra("name",card.getName());
+                intent.putExtra("id",card.getId());
+                intent.putExtra("idList",card.getIdList());
+                intent.putExtra("idBoard",card.getIdBoard());
+                context.startActivity(intent);
+            }
+        });
     }
 
 
@@ -78,11 +93,14 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
         TextView tv_name;
         RecyclerView list_label;
         TextView tv_dueDate;
+
+        CardView card_cards;
         public ViewHolder(View itemView) {
             super(itemView);
             tv_name = itemView.findViewById(R.id.textview_card_name);
             list_label = itemView.findViewById(R.id.list_lable);
             tv_dueDate = itemView.findViewById(R.id.textview_card_due_date);
+            card_cards = itemView.findViewById(R.id.card_cards);
         }
     }
 
@@ -103,6 +121,8 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
                     String name = cardJson.get("name").getAsString();
                     String id = cardJson.get("id").getAsString();
                     JsonArray labels = cardJson.get("labels").getAsJsonArray();
+                    String id_list = cardJson.get("idList").getAsString();
+                    String id_board = cardJson.get("idBoard").getAsString();
                     List<Label> labelList = new ArrayList<>();
 
                     for(int z = 0;z < labels.size();z++){
@@ -122,6 +142,8 @@ public class AdapterCards extends RecyclerView.Adapter<AdapterCards.ViewHolder>{
                     card.setName(name);
                     card.setId(id);
                     card.setLabels(labelList);
+                    card.setIdList(id_list);
+                    card.setIdBoard(id_board);
 
                     if (!cardJson.get("due").isJsonNull()){
                         String dueString = cardJson.get("due").getAsString();
