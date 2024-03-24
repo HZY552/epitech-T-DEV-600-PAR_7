@@ -267,4 +267,6 @@ public class Tableaux extends AppCompatActivity {
             }
         }.execute();
     }
+
+
 }

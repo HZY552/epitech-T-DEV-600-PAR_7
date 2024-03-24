@@ -2,6 +2,7 @@ package com.example.myapplication;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Point;
 import android.os.Bundle;
 import android.view.Display;
@@ -23,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.Adapter.AdapterTableaux;
 import com.example.myapplication.models.Board;
+import com.example.myapplication.models.Organizations;
 import com.example.myapplication.tools.ApiConnector;
 import com.example.myapplication.tools.BackgroundTask;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -41,6 +43,8 @@ public class ListTableaux extends AppCompatActivity {
     private AdapterTableaux adapterTableaux;
     private FloatingActionButton btn_add_board_work;
     private String WORK_ID;
+
+    private Button btn_update_workspace,btn_delete_workspace;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,6 +59,8 @@ public class ListTableaux extends AppCompatActivity {
         title_worker = findViewById(R.id.title_worker);
         list_tableaux_work = findViewById(R.id.list_tableaux_work);
         btn_add_board_work = findViewById(R.id.btn_add_board_work);
+        btn_update_workspace = findViewById(R.id.btn_update_workspace);
+        btn_delete_workspace = findViewById(R.id.btn_delete_workspace);
 
         WORK_ID = getIntent().getStringExtra("WORKE_ID");
         String WORK_DISPLAY_NAME = getIntent().getStringExtra("WORK_NAME");
@@ -72,6 +78,20 @@ public class ListTableaux extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 create_board_inputDialog();
+            }
+        });
+
+        btn_update_workspace.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog_updateWorkspace();
+            }
+        });
+
+        btn_delete_workspace.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog_deleteWorkSpace();
             }
         });
     }
@@ -165,5 +185,113 @@ public class ListTableaux extends AppCompatActivity {
 
             dialog.getWindow().setAttributes(layoutParams);
         }
+    }
+
+    public void dialog_updateWorkspace(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.CustomAlertDialog);
+        builder.setTitle("Update WorkSpace");
+
+        final EditText inputField = new EditText(this);
+        builder.setView(inputField);
+        inputField.setHint("New Name");
+        builder.setPositiveButton("Update", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String inputText = inputField.getText().toString();
+                update_a_workspace(inputText);
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
+    }
+
+    public void update_a_workspace(String displayName){
+        new BackgroundTask(ListTableaux.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/organizations/" + WORK_ID + "?displayName=" + displayName;
+                url += "&key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                ApiConnector.MethodPutJsonObject(url,new JsonObject());
+            }
+
+            @Override
+            public String onPostExecute() {
+                Intent intent = new Intent(ListTableaux.this,MainActivity.class);
+                startActivity(intent);
+                return null;
+            }
+        }.execute();
+    }
+
+    public void dialog_deleteWorkSpace(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.CustomAlertDialog);
+        builder.setTitle("Delete WorkSpace");
+
+        builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                delete_a_workspace();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", null);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+
+            Display display = getWindowManager().getDefaultDisplay();
+            Point size = new Point();
+            display.getSize(size);
+            int width = size.x;
+
+            layoutParams.width = (int) (width * 0.75);
+
+            dialog.getWindow().setAttributes(layoutParams);
+        }
+    }
+
+    public void delete_a_workspace(){
+        new BackgroundTask(ListTableaux.this){
+
+            @Override
+            public void doInBackground() {
+                String url = "https://api.trello.com/1/organizations/" + WORK_ID;
+                url += "?key=" + getString(R.string.app_key) + "&token=" + getString(R.string.app_token);
+
+                ApiConnector.MethodDelete(url, Organizations.class);
+            }
+
+            @Override
+            public String onPostExecute() {
+                Intent intent = new Intent(ListTableaux.this,MainActivity.class);
+                startActivity(intent);
+                return null;
+            }
+        }.execute();
     }
 }
